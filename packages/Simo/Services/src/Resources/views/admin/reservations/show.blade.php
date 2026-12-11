@@ -1,16 +1,40 @@
+@php
+    $clientWhatsapp = \Simo\Services\Support\PhoneHelper::normalizeWhatsApp($reservation->phone);
+    $confirmMessage = trans('simo-services::app.admin.reservations.whatsapp-confirm-message', [
+        'name' => $reservation->customer_name,
+        'reference' => $reservation->reference,
+        'service' => $reservation->service_label,
+        'date' => $reservation->service_date->format('Y-m-d'),
+        'slot' => $reservation->time_slot,
+    ]);
+@endphp
+
 <x-admin::layouts>
     <x-slot:title>
         {{ $reservation->reference }}
     </x-slot>
 
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3">
         <p class="text-xl font-bold text-gray-800 dark:text-white">
             {{ $reservation->reference }}
         </p>
 
-        <a href="{{ route('admin.simo.services.reservations.index') }}" class="text-sm font-medium text-gray-700 underline dark:text-gray-300">
-            ← @lang('simo-services::app.admin.reservations.title')
-        </a>
+        <div class="flex flex-wrap items-center gap-3">
+            @if ($clientWhatsapp !== '')
+                <a
+                    href="https://wa.me/{{ $clientWhatsapp }}?text={{ urlencode($confirmMessage) }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="rounded-md bg-green-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-green-700"
+                >
+                    @lang('simo-services::app.admin.reservations.whatsapp-confirm')
+                </a>
+            @endif
+
+            <a href="{{ route('admin.simo.services.reservations.index') }}" class="text-sm font-medium text-gray-700 underline dark:text-gray-300">
+                ← @lang('simo-services::app.admin.reservations.title')
+            </a>
+        </div>
     </div>
 
     <div class="mt-4 grid gap-6 lg:grid-cols-2">

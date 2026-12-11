@@ -9,6 +9,7 @@ use Simo\Services\Repositories\CityPageRepository;
 use Simo\Services\Repositories\ReservationFileRepository;
 use Simo\Services\Repositories\ReservationRepository;
 use Simo\Services\Repositories\ServiceRepository;
+use Simo\Services\Support\AdminNotifier;
 use Webkul\Shop\Http\Controllers\Controller;
 
 class ReservationController extends Controller
@@ -28,11 +29,18 @@ class ReservationController extends Controller
             $selectedService = $this->serviceRepository->findActiveBySlug($request->query('service'));
         }
 
+        $cities = $this->cityPageRepository->getAllActiveOrdered();
+        $requestedCity = (string) $request->query('city', '');
+        $selectedCity = $cities->contains('slug', $requestedCity) ? $requestedCity : null;
+        $prefilledNotes = mb_substr(trim((string) $request->query('notes', '')), 0, 1000);
+
         return view('simo-services::shop.reservations.create', [
             'services' => $this->serviceRepository->getAllActiveOrdered(),
-            'cities' => $this->cityPageRepository->getAllActiveOrdered(),
+            'cities' => $cities,
             'timeSlots' => Reservation::TIME_SLOTS,
             'selectedService' => $selectedService,
+            'selectedCity' => $selectedCity,
+            'prefilledNotes' => $prefilledNotes,
         ]);
     }
 
@@ -63,6 +71,8 @@ class ReservationController extends Controller
             ]);
         }
 
+        AdminNotifier::notifyReservation($reservation);
+
         return redirect()
             ->route('simo.reservations.confirmation', ['reference' => $reservation->reference])
             ->with('success', trans('simo-services::app.shop.reservations.created'));
@@ -78,6 +88,32 @@ class ReservationController extends Controller
 
         return view('simo-services::shop.reservations.confirmation', [
             'reservation' => $reservation,
+        ]);
+    }
+
+    public function track(Request $request)
+    {
+        $reference = trim((string) $request->input('reference', ''));
+        $phone = trim((string) $request->input('phone', ''));
+        $reservation = null;
+        $searched = false;
+
+        if ($reference !== '' || $phone !== '') {
+            $searched = true;
+
+            $request->validate([
+                'reference' => ['required', 'string', 'max:40'],
+                'phone' => ['required', 'string', 'max:30'],
+            ]);
+
+            $reservation = $this->reservationRepository->findByReferenceAndPhone($reference, $phone);
+        }
+
+        return view('simo-services::shop.reservations.track', [
+            'reservation' => $reservation,
+            'searched' => $searched,
+            'referenceInput' => $reference,
+            'phoneInput' => $phone,
         ]);
     }
 }

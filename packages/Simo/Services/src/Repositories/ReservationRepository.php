@@ -3,6 +3,7 @@
 namespace Simo\Services\Repositories;
 
 use Simo\Services\Models\Reservation;
+use Simo\Services\Support\PhoneHelper;
 use Webkul\Core\Eloquent\Repository;
 
 class ReservationRepository extends Repository
@@ -15,6 +16,27 @@ class ReservationRepository extends Repository
     public function findByReference(string $reference): ?Reservation
     {
         return $this->model->where('reference', $reference)->first();
+    }
+
+    public function findByReferenceAndPhone(string $reference, string $phone): ?Reservation
+    {
+        $reservation = $this->model
+            ->with(['service', 'files'])
+            ->where('reference', strtoupper(trim($reference)))
+            ->first();
+
+        if (! $reservation) {
+            return null;
+        }
+
+        $inputPhone = PhoneHelper::normalizeComparable($phone);
+        $storedPhone = PhoneHelper::normalizeComparable($reservation->phone);
+
+        if ($inputPhone === '' || $inputPhone !== $storedPhone) {
+            return null;
+        }
+
+        return $reservation;
     }
 
     public function getFiltered(?string $status = null, int $perPage = 20)
@@ -47,10 +69,15 @@ class ReservationRepository extends Repository
 
     public function nextReference(): string
     {
-        $date = now()->format('Ymd');
+        $prefix = 'RES-'.now()->format('Ymd').'-';
 
-        $todayCount = $this->model->whereDate('created_at', now()->toDateString())->count();
+        $latest = $this->model
+            ->where('reference', 'like', $prefix.'%')
+            ->orderByDesc('reference')
+            ->value('reference');
 
-        return sprintf('RES-%s-%04d', $date, $todayCount + 1);
+        $nextNumber = $latest ? ((int) substr($latest, strlen($prefix))) + 1 : 1;
+
+        return sprintf('%s%04d', $prefix, $nextNumber);
     }
 }
