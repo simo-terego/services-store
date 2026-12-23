@@ -1,31 +1,31 @@
 :root {
-    --darlux-navy: #0B2545;
-    --darlux-amber: #F59E0B;
-    --darlux-amber-dark: #FF8A00;
+    --squidlux-navy: #0B2545;
+    --squidlux-amber: #F59E0B;
+    --squidlux-amber-dark: #FF8A00;
 }
 
-.bg-darlux-navy {
-    background-color: var(--darlux-navy);
+.bg-squidlux-navy {
+    background-color: var(--squidlux-navy);
 }
 
-.text-darlux-navy {
-    color: var(--darlux-navy);
+.text-squidlux-navy {
+    color: var(--squidlux-navy);
 }
 
-.bg-darlux-amber {
-    background-color: var(--darlux-amber);
+.bg-squidlux-amber {
+    background-color: var(--squidlux-amber);
 }
 
-.text-darlux-amber {
-    color: var(--darlux-amber);
+.text-squidlux-amber {
+    color: var(--squidlux-amber);
 }
 
-.border-darlux-amber {
-    border-color: var(--darlux-amber);
+.border-squidlux-amber {
+    border-color: var(--squidlux-amber);
 }
 
 ::selection {
-    background-color: var(--darlux-amber);
+    background-color: var(--squidlux-amber);
     color: #ffffff;
 }
 
@@ -500,3 +500,121 @@
     }
 }
 
+
+/* ==========================================================================
+   Homepage "sur mesure" module (2026-12-23, inspired by decorat.ma
+   structure, Squidlux navy/amber design kept). Explicit component classes
+   only — the Shop Tailwind build does not scan this package, so new
+   utilities would silently do nothing. Mobile-first, RTL-safe (logical
+   properties / flex / grid, no left/right positioning).
+   ========================================================================== */
+.simo-home { --simo-ink:#111827; --simo-muted:#4b5563; --simo-line:#e5e7eb; }
+.simo-eyebrow { font-size:.75rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--squidlux-amber-dark); margin:0 0 .5rem; }
+.simo-h2 { font-size:1.6rem; line-height:1.25; font-weight:800; color:var(--simo-ink); margin:0; }
+.simo-lead { margin:.6rem 0 0; color:var(--simo-muted); font-size:1rem; line-height:1.7; max-width:44rem; }
+.simo-section { margin-top:3rem; }
+.simo-section-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:.75rem; }
+.simo-head-link { font-weight:700; color:var(--squidlux-navy); text-decoration:underline; text-underline-offset:3px; }
+.simo-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.8rem 1.25rem; border-radius:.65rem; font-weight:700; font-size:.95rem; text-decoration:none; border:1px solid transparent; }
+.simo-btn-amber { background:var(--squidlux-amber); color:#fff; }
+.simo-btn-amber:hover { background:var(--squidlux-amber-dark); }
+.simo-btn-navy { background:var(--squidlux-navy); color:#fff; }
+.simo-btn-ghost { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.55); }
+.simo-btn-wa { background:#16a34a; color:#fff; }
+.simo-btn-wa:hover { background:#15803d; }
+
+/* Hero */
+.simo-hero { position:relative; overflow:hidden; border-radius:1.1rem; background:var(--squidlux-navy); }
+.simo-hero > img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.simo-hero-shade { position:absolute; inset:0; background:linear-gradient(to top, rgba(11,37,69,.92), rgba(11,37,69,.55) 55%, rgba(11,37,69,.25)); }
+.simo-hero-body { position:relative; padding:2.6rem 1.4rem 2rem; color:#fff; }
+.simo-hero-badge { display:inline-block; background:var(--squidlux-amber); color:#fff; font-weight:800; font-size:.78rem; padding:.35rem .8rem; border-radius:999px; }
+.simo-hero h1 { margin:1rem 0 0; font-size:2rem; line-height:1.3; font-weight:800; max-width:42rem; }
+.simo-hero-sub { margin:.9rem 0 0; font-size:1.02rem; line-height:1.75; color:#eef2f7; max-width:38rem; }
+.simo-hero-ctas { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem; }
+.simo-hero-note { margin-top:1rem; font-size:.88rem; color:#dbe4ef; }
+.simo-badges { display:grid; grid-template-columns:repeat(2,1fr); gap:.6rem; margin-top:1.1rem; }
+.simo-badge { background:#fff; border:1px solid var(--simo-line); border-top:3px solid var(--squidlux-amber); border-radius:.8rem; padding:.8rem .6rem; text-align:center; font-weight:800; font-size:.86rem; color:var(--squidlux-navy); }
+
+/* Collections grid */
+.simo-collections { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.4rem; }
+.simo-collection { display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid var(--simo-line); border-radius:1rem; text-decoration:none; box-shadow:0 1px 3px rgba(17,24,39,.06); }
+.simo-collection img { display:block; width:100%; height:200px; object-fit:cover; }
+.simo-collection-body { display:flex; flex-direction:column; flex:1; padding:1.1rem 1.15rem 1.2rem; }
+.simo-collection h3 { margin:0; font-size:1.12rem; font-weight:800; color:var(--simo-ink); }
+.simo-collection p { margin:.45rem 0 0; color:var(--simo-muted); font-size:.92rem; line-height:1.65; flex:1; }
+.simo-collection-price { margin-top:.8rem; font-weight:800; color:var(--squidlux-amber-dark); }
+.simo-collection-cta { margin-top:.35rem; font-weight:700; font-size:.9rem; color:var(--squidlux-navy); }
+.simo-price-note { margin-top:.9rem; font-size:.85rem; color:var(--simo-muted); }
+
+/* Numbered steps / why-us */
+.simo-steps { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.4rem; }
+.simo-step { background:#fff; border:1px solid var(--simo-line); border-radius:1rem; padding:1.2rem; }
+.simo-step-num { font-size:1.7rem; font-weight:800; color:var(--squidlux-amber); line-height:1; }
+.simo-step h3 { margin:.6rem 0 0; font-size:1.05rem; font-weight:800; color:var(--simo-ink); }
+.simo-step p { margin:.45rem 0 0; color:var(--simo-muted); font-size:.93rem; line-height:1.65; }
+.simo-band { background:var(--squidlux-navy); border-radius:1.1rem; padding:1.8rem 1.3rem; color:#fff; }
+.simo-band .simo-h2 { color:#fff; }
+.simo-band .simo-lead { color:#dbe4ef; }
+.simo-band .simo-step { background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.18); }
+.simo-band .simo-step h3 { color:#fff; }
+.simo-band .simo-step p { color:#dbe4ef; }
+
+/* Spotlight */
+.simo-spotlight { display:grid; grid-template-columns:1fr; overflow:hidden; border-radius:1.1rem; border:1px solid #fde68a; background:#fffbeb; }
+.simo-spotlight img { display:block; width:100%; height:240px; object-fit:cover; }
+.simo-spotlight-body { padding:1.5rem 1.3rem; }
+.simo-spotlight-price { margin-top:.9rem; font-size:1.25rem; font-weight:800; color:var(--squidlux-navy); }
+.simo-spotlight-ctas { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.1rem; }
+
+/* Réalisations gallery */
+.simo-gallery { display:grid; grid-template-columns:1fr; gap:1rem; margin-top:1.4rem; }
+.simo-gallery-item { position:relative; overflow:hidden; border-radius:1rem; margin:0; }
+.simo-gallery-item img { display:block; width:100%; height:220px; object-fit:cover; }
+.simo-gallery-item figcaption { position:absolute; inset-inline:0; bottom:0; padding:1.6rem 1rem .8rem; color:#fff; font-weight:800; background:linear-gradient(to top, rgba(11,37,69,.88), rgba(11,37,69,0)); }
+
+/* FAQ */
+.simo-faq { margin-top:1.4rem; border:1px solid var(--simo-line); border-radius:1rem; overflow:hidden; background:#fff; }
+.simo-faq details { border-bottom:1px solid var(--simo-line); }
+.simo-faq details:last-child { border-bottom:0; }
+.simo-faq summary { cursor:pointer; padding:1rem 1.2rem; font-weight:800; color:var(--simo-ink); list-style:none; }
+.simo-faq summary::-webkit-details-marker { display:none; }
+.simo-faq summary::after { content:"+"; float:inline-end; color:var(--squidlux-amber-dark); font-weight:800; }
+.simo-faq details[open] summary::after { content:"–"; }
+.simo-faq details p { margin:0; padding:0 1.2rem 1.1rem; color:var(--simo-muted); line-height:1.7; font-size:.95rem; }
+
+/* Final CTA */
+.simo-final { text-align:center; }
+.simo-final .simo-lead { margin-inline:auto; }
+.simo-final-ctas { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; margin-top:1.3rem; }
+
+@media (min-width:640px) {
+    .simo-badges { grid-template-columns:repeat(4,1fr); }
+    .simo-collections { grid-template-columns:repeat(2,1fr); }
+    .simo-gallery { grid-template-columns:repeat(2,1fr); }
+}
+@media (min-width:768px) {
+    .simo-section { margin-top:4rem; }
+    .simo-h2 { font-size:1.9rem; }
+    .simo-hero-body { padding:4.2rem 3rem 3.2rem; }
+    .simo-hero h1 { font-size:2.9rem; }
+    .simo-steps { grid-template-columns:repeat(3,1fr); }
+    .simo-steps-4 { grid-template-columns:repeat(4,1fr); }
+    .simo-spotlight { grid-template-columns:1fr 1fr; }
+    .simo-spotlight img { height:100%; min-height:320px; }
+    .simo-spotlight-body { padding:2.4rem; }
+    .simo-band { padding:2.6rem 2.2rem; }
+}
+@media (min-width:1024px) {
+    .simo-collections { grid-template-columns:repeat(3,1fr); }
+    .simo-collection img { height:220px; }
+    .simo-gallery-item img { height:260px; }
+}
+@media (prefers-color-scheme:dark) {
+    .simo-home { --simo-ink:#f9fafb; --simo-muted:#d1d5db; --simo-line:#374151; }
+    .simo-badge, .simo-collection, .simo-step, .simo-faq { background:#1f2937; }
+    .simo-badge { color:#fff; }
+    .simo-collection-cta, .simo-head-link { color:#fbbf24; }
+    .simo-spotlight { background:#292524; border-color:#92400e; }
+    .simo-spotlight-price { color:#fbbf24; }
+}

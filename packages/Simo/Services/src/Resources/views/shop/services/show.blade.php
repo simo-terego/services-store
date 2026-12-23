@@ -2,7 +2,7 @@
     <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
     <meta property="og:image" content="{{ $service->imageUrl() }}" />
@@ -19,7 +19,7 @@
         'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
         'provider' => [
             '@type' => 'LocalBusiness',
-            'name' => 'DarLux',
+            'name' => 'Squidlux',
             'telephone' => '+212664880065',
             'address' => [
                 '@type' => 'PostalAddress',

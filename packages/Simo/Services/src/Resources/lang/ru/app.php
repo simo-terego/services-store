@@ -109,7 +109,7 @@ return [
             'home' => 'Home',
         ],
         'hub' => [
-            'title' => 'DarLux | Electricity, MDF carpentry, air conditioning and home design in Casablanca',
+            'title' => 'Squidlux | Electricity, MDF carpentry, air conditioning and home design in Casablanca',
             'subtitle' => 'One company, one team. Book a visit, get a written quote within 24 hours, pay on delivery — no online payment.',
             'electricite' => 'Electricity',
             'electricite-desc' => 'Repairs, new points, LED spots, panels and safety.',
@@ -371,57 +371,57 @@ return [
         ],
         'seo' => [
             'hub' => [
-                'title' => 'DarLux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',
-                'description' => 'DarLux: electricity, custom MDF, air conditioning and full home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
+                'title' => 'Squidlux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',
+                'description' => 'Squidlux: electricity, custom MDF, air conditioning and full home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
             ],
             'pillar' => [
                 'electricite' => [
-                    'title' => 'DarLux — Electrician in Casablanca | Repairs, LED, panels',
+                    'title' => 'Squidlux — Electrician in Casablanca | Repairs, LED, panels',
                     'description' => 'Electrician in Casablanca: repairs, new points, LED spots and panels. From 50 DH. Book a visit, written quote in 24h.',
                 ],
                 'mdf' => [
-                    'title' => 'DarLux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
+                    'title' => 'Squidlux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
                     'description' => 'Made-to-measure MDF in Casablanca: TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². Book a visit.',
                 ],
                 'salon' => [
-                    'title' => 'DarLux — Salon furnishing in Casablanca | Packs from 7,900 DH',
+                    'title' => 'Squidlux — Salon furnishing in Casablanca | Packs from 7,900 DH',
                     'description' => 'Complete Moroccan salon furnishing in Casablanca: MDF + electricity + LED. Packs from 7,900 DH. Book a visit, written quote in 24h.',
                 ],
                 'climatisation' => [
-                    'title' => 'DarLux — Air conditioning in Casablanca | Installation, servicing, repair',
+                    'title' => 'Squidlux — Air conditioning in Casablanca | Installation, servicing, repair',
                     'description' => 'Air conditioner installation from 400 DH in Casablanca: split installation, servicing from 200 DH, repair from 150 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'design' => [
-                    'title' => 'DarLux — Complete home design in Casablanca | Designed from scratch, fully furnished',
+                    'title' => 'Squidlux — Complete home design in Casablanca | Designed from scratch, fully furnished',
                     'description' => 'Complete home design in Casablanca: your whole home designed from scratch with all the furniture. One team, one plan, one quote. Book a visit.',
                 ],
                 'industrie' => [
-                    'title' => 'DarLux — Industrial electricity in Casablanca | Installations, panels, cabling',
+                    'title' => 'Squidlux — Industrial electricity in Casablanca | Installations, panels, cabling',
                     'description' => 'Industrial electrical work in Casablanca: installations, panels and cabling for workshops and factories. Quote after a technical visit.',
                 ],
                 'maintenance' => [
-                    'title' => 'DarLux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
+                    'title' => 'Squidlux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
                     'description' => 'Maintenance in Casablanca: maintenance contracts, preventive inspections from 300 DH and emergency repairs from 200 DH. Book a visit.',
                 ],
                 'piscines' => [
-                    'title' => 'DarLux — Swimming pools in Casablanca | Construction, cleaning, servicing',
+                    'title' => 'Squidlux — Swimming pools in Casablanca | Construction, cleaning, servicing',
                     'description' => 'Swimming pools in Casablanca: construction, cleaning from 300 DH and pump servicing from 200 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'puits' => [
-                    'title' => 'DarLux — Wells in Casablanca | Well repair & pump installation',
+                    'title' => 'Squidlux — Wells in Casablanca | Well repair & pump installation',
                     'description' => 'Well repair from 500 DH and well pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
                 ],
             ],
             'service' => [
-                'title' => ':name | DarLux — Casablanca, from :price DH',
-                'description' => 'DarLux — :name in Casablanca and 10 cities. :description',
+                'title' => ':name | Squidlux — Casablanca, from :price DH',
+                'description' => 'Squidlux — :name in Casablanca and 10 cities. :description',
             ],
             'city' => [
-                'title' => 'DarLux — Electrician & MDF carpenter in :city',
+                'title' => 'Squidlux — Electrician & MDF carpenter in :city',
                 'description' => 'Electricity, MDF woodwork and salon furnishing in :city. Travel :travel_fee. Book a visit, written quote in 24h.',
             ],
             'reservation' => [
-                'title' => 'DarLux — Book a visit | Electrician & MDF in Casablanca',
+                'title' => 'Squidlux — Book a visit | Electrician & MDF in Casablanca',
                 'description' => 'Book an electrician or MDF carpenter visit in Casablanca and 10 cities. Pick a date and time slot — no online payment.',
             ],
             'how-it-works' => [
@@ -459,13 +459,13 @@ return [
                 ],
             ],
             'catalogues' => [
-                'title' => 'Service catalogues PDF | DarLux — Casablanca',
-                'description' => 'Download the DarLux catalogues as PDF: electricity, MDF, salons, air conditioning and home design in Casablanca — models and designs, cash on delivery.',
+                'title' => 'Service catalogues PDF | Squidlux — Casablanca',
+                'description' => 'Download the Squidlux catalogues as PDF: electricity, MDF, salons, air conditioning and home design in Casablanca — models and designs, cash on delivery.',
             ],
         ],
         'brand' => [
-            'name' => 'DarLux',
-            'name-latin' => 'DarLux',
+            'name' => 'Squidlux',
+            'name-latin' => 'Squidlux',
             'tagline' => 'The home, our craft',
             'quality-title' => 'Quality first',
             'quality-text' => 'We commit to quality on every job: selected materials, clean finishes and guaranteed work.',
@@ -489,8 +489,8 @@ return [
             'services-title' => 'Models',
             'price-on-request' => 'Price on request — contact us for a quote',
             'cover-title' => 'Catalogue :name',
-            'meta-title' => ':name catalogue | DarLux — Download PDF',
-            'meta-description' => 'Download the :name catalogue as PDF: all models and designs, with installation and delivery. DarLux — Casablanca. Cash on delivery.',
+            'meta-title' => ':name catalogue | Squidlux — Download PDF',
+            'meta-description' => 'Download the :name catalogue as PDF: all models and designs, with installation and delivery. Squidlux — Casablanca. Cash on delivery.',
             'contact-title' => 'Contact us',
             'contact-site' => 'Website: squidlux.com',
             'contact-whatsapp' => 'WhatsApp / phone: 0664880065 — Hay El Fellah, Casablanca',
